@@ -142,6 +142,14 @@ describe('ProactiveCoordinator', () => {
     }
   });
 
+  it.each([true, false])('keeps the pending follow-up guidance in both root roles (personal=%s)', personal => {
+    const review = renderProactiveReviewWake({ localTime: '2027-03-16T08:00:00+08:00', quietMinutes: 15, quietHours: false, personal });
+    expect(review).toContain('[Pending Follow-Ups]');
+    expect(review).toContain('proactive/pending-follow-ups.md');
+    expect(review).toContain('originating references and unrelated notes');
+    expect(review).toContain('separate current evidence');
+  });
+
   it('synchronizes unread personal observations into Inbox before scheduled PA execution', async () => {
     const store = new NodeStore(':memory:', 'owner');
     const inbox = new InboxStore(':memory:');
@@ -181,6 +189,11 @@ describe('ProactiveCoordinator', () => {
     });
 
     try {
+      await expect(coordinator.syncObservations({
+        agentId: 'pa',
+        sessionId: 'pa-root',
+        ownerId: 'different-owner',
+      })).rejects.toThrow('observation_sync_binding_mismatch');
       const synced = await coordinator.syncObservations({
         agentId: 'pa',
         sessionId: 'pa-root',

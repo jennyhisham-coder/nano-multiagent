@@ -268,7 +268,8 @@ export function apply(ctx) {
     expect(JSON.stringify(nightlyCall.messages)).toContain('keep marathon training background-only');
 
     const morningCall = paCalls.at(-1);
-    expect(JSON.stringify(morningCall.messages)).toContain('Fresh observation sync completed before this scheduled check');
+    expect(JSON.stringify(morningCall.messages)).toContain('Local Inbox snapshot for this scheduled check');
+    expect(JSON.stringify(morningCall.messages)).toContain('verify the current state');
     expect(JSON.stringify(morningCall.messages)).toContain('Q4 架构评审群');
     expect(JSON.stringify(morningCall.system) + JSON.stringify(morningCall.messages)).toContain('[Pending Morning Brief]');
   } catch (error) {

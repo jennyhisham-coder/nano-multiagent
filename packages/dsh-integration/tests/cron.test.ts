@@ -108,3 +108,52 @@ it('recovers admitted schedule identity when the process dies before the timer r
     await client.shutdown(); client = undefined;
   } finally { await removeHome(client, 'SIGKILL'); }
 }, 20_000);
+
+it('distinguishes an empty local Inbox snapshot from an unavailable one during scheduled turns', async () => {
+  const { home, startClient, removeHome, installTestPlugin } = await nativeRuntimeHome('nano-schedule-inbox-');
+  let client: RuntimeClient | undefined;
+  const binding = { sessionId: 'schedule-root', agentId: 'a', revision: '1', ownerId: 'owner', cwd: home };
+  try {
+    await installTestPlugin('schedule-inbox', 'fixture.mjs', `import { appendFileSync } from 'node:fs';
+export const name = 'schedule-inbox';
+export const inject = ['llm'];
+export function apply(ctx) {
+  ctx.on('llm/stream', async function* (o) {
+    const hint = o.messages.findLast(message => message.source?.channel === 'schedule-observation-sync');
+    if (hint) appendFileSync(process.env.DSH_HOME + '/snapshot-hints.jsonl', JSON.stringify(hint.content) + '\\n');
+    yield { type: 'block-end', index: 0, block: { type: 'text', text: 'Done' } };
+    yield { type: 'finish', reason: { kind: 'stop' } };
+  });
+}`);
+    client = startClient();
+    registerNoopTaskHosts(client);
+    let syncCalls = 0;
+    client.rpc.handle('product.proactive.sync_observations', () => {
+      if (++syncCalls === 1) return { synced_count: 0, unread_conversations: [] };
+      throw new Error('Inbox unavailable');
+    });
+    await client.rpc.request('initialize', { protocol: 1, agents: [{
+      agentId: 'a', mode: 'global', revision: '1', provider: 'deepseek-official', model: 'deepseek-flash',
+      features: { cron_scheduling: true },
+    }], bindings: [binding] });
+    await client.rpc.request('session.ensure', binding);
+
+    const schedule = (title: string) => client!.rpc.request('schedule.command', {
+      agentId: 'a', sessionId: binding.sessionId, action: 'create',
+      args: { title, prompt: title, after_seconds: 1 },
+    });
+    const hints = async () => (await readFile(join(home, 'snapshot-hints.jsonl'), 'utf8').catch(() => '')).trim().split('\n').filter(Boolean);
+    await schedule('Empty local Inbox');
+    await expect.poll(hints, { timeout: 5000 }).toEqual([
+      expect.stringContaining('Local Inbox snapshot for this scheduled check'),
+    ]);
+    await schedule('Unavailable local Inbox');
+    await expect.poll(hints, { timeout: 5000 }).toEqual([
+      expect.stringContaining('Local Inbox snapshot for this scheduled check'),
+      expect.stringContaining('Local Inbox snapshot unavailable for this scheduled check'),
+    ]);
+    expect(syncCalls).toBe(2);
+  } finally {
+    await removeHome(client, 'shutdown');
+  }
+}, 20_000);
