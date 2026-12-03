@@ -1,0 +1,32 @@
+name: Sync upstream develop
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-develop.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-develop
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'jennyhisham-coder/nano-multiagent'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fast-forward develop from Mrchen116
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --bare sync.git
+          cd sync.git
+          gh auth setup-git
+          git fetch --no-tags https://github.com/Mrchen116/nano-multiagent.git refs/heads/develop:refs/heads/upstream-develop
+          git push "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/upstream-develop:refs/heads/develop
