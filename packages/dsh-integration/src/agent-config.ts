@@ -203,6 +203,7 @@ Other Agents in Nano IM may run on different nodes. A local path shared by anoth
           name: 'nano-conditional-delegations',
           order: 802,
           text: () => scope.config.personal && Skills.allowsProactiveCareSkill(scope.config)
+            && agent.ctx.tools.schemas(agent).some(tool => tool.name === 'skill')
             ? GlobalMode.conditionalDelegationInstructions
             : '',
         });

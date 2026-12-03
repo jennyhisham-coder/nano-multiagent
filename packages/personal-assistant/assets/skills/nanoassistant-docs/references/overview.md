@@ -8,7 +8,7 @@ Nano Personal Assistant（前端产品名 Crewden）是一套在用户自己的�
 - **外部渠道扩展**：支持在 Web IM 中托管配置飞书与个人微信，把日常消息和审批延伸到外部 IM，但不是使用产品的前置条件。
 - **主动推进与可控边界**：任务图（`task_graph`）、全局模式主动筹划（`proactive_planning`）、夜间 Dreaming、Cron 与 Heartbeat 共同支撑持续跟进；权限审批、Work 轨迹、中断与协作范围让行动可见、可控。
 
-开启主动筹划后，可以委托个人助手“等小林批准这份终稿后，把它发到项目群”。助手读取相关消息时核对批准人、版本和目标；如果只说“帮我跟踪审批”，批准后只向你报告。你可以在原委托会话撤回或修改安排。
+开启主动筹划并保留内置 nano-proactive-care 技能和 skill 工具后，可以委托个人助手“等小林批准这份终稿后，把它发到项目群”。助手读取相关消息时核对批准人、版本和目标；如果只说“帮我跟踪审批”，批准后只向你报告。你可以在原委托会话撤回或修改安排。
 
 PA 不等同于终端 Coding CLI。本手册只覆盖个人助手产品的 IM 客户端、Gateway、Agent 与外部渠道表面；具体操作规程优先配合已启用的专项内置 Skill（如 `nano-memory`、`nano-ongoing-work`、`nano-proactive-care`、`nano-role-agreement`、`nano-agent-creation`、`nano-interactive-ui`、`nano-plugin-development`）。
 

@@ -9,6 +9,7 @@ import { registerNoopTaskHosts } from './helpers/noop-task-hosts.js';
 it.each([
   { agentId: 'enabled-pa', personal: true, enabled: true },
   { agentId: 'disabled-pa', personal: true, enabled: false },
+  { agentId: 'no-skill-pa', personal: true, enabled: true },
   { agentId: 'employee', personal: false, enabled: true },
 ])('delivers the Inbox page with role-appropriate delegation guidance for $agentId', async ({ agentId, personal, enabled }) => {
   const { home, startClient, installTestPlugin, removeHome } = await nativeRuntimeHome('nano-delegation-context-');
@@ -51,7 +52,7 @@ export function apply(ctx) {
     await client.rpc.request('initialize', { protocol: 1, bindings: [], agents: [{
       agentId, mode: 'global', revision: '1', workspace: home,
       ...(personal ? { personal: { bindingId: agentId, ownerId: 'owner', conversationId: 'dm', epoch: 1 } } : {}),
-      provider: 'deepseek-official', model: 'deepseek-flash', toolAllowlist: ['inbox', 'task_graph', 'skill'],
+      provider: 'deepseek-official', model: 'deepseek-flash', toolAllowlist: agentId === 'no-skill-pa' ? ['inbox', 'task_graph'] : ['inbox', 'task_graph', 'skill'],
       skillRoots: [{ source: 'builtin', path: fileURLToPath(new URL('../../personal-assistant/assets/skills/', import.meta.url)) }],
       features: { proactive_planning: enabled, task_graph: true },
       approval: { dangerouslySkipPermissions: true },
@@ -66,11 +67,12 @@ export function apply(ctx) {
     const records = (await readFile(join(home, 'requests.jsonl'), 'utf8')).trim().split('\n')
       .map(line => JSON.parse(line) as { sessionId: string; messages: unknown[]; system?: string });
     const requests = records.filter(record => record.sessionId === agentId);
-    expect(requests).toHaveLength(personal && enabled ? 3 : 2);
-    if (personal && enabled) expect(JSON.stringify(requests[2].messages)).toContain('Before attempting publication');
+    const expectsProcedure = personal && enabled && agentId !== 'no-skill-pa';
+    expect(requests).toHaveLength(expectsProcedure ? 3 : 2);
+    if (expectsProcedure) expect(JSON.stringify(requests[2].messages)).toContain('Before attempting publication');
     expect(JSON.stringify(requests[0].messages)).not.toContain(approved);
     expect(JSON.stringify(requests[1].messages)).toContain(approved);
-    expect(JSON.stringify(requests[1]).includes('Conditional owner delegations')).toBe(personal && enabled);
+    expect(JSON.stringify(requests[1]).includes('Conditional owner delegations')).toBe(expectsProcedure);
   } finally {
     await removeHome(client, 'SIGKILL');
   }
