@@ -260,8 +260,7 @@ export function apply(ctx) {
         },
         approval: {
           enabled: true,
-          mode: 'auto' as const,
-          rules: [],
+          rules: 'nano' as const,
           unattendedFallback: 'allow' as const,
           reviewer: { provider: 'missing-provider', model: 'missing-model' },
         },
@@ -299,7 +298,7 @@ export function apply(ctx) {
       expect(toolResult(afterOwner, 'tc-int-list')?.data?.message?.isError).not.toBe(true);
       expect(toolResult(afterOwner, 'tc-int-create')?.data?.message?.isError).not.toBe(true);
       expect(toolResult(afterOwner, 'tc-int-update')?.data?.message?.isError).not.toBe(true);
-expect(afterOwner.approvals.filter(row => row.tool === 'intentions' && row.source === 'owner_intentions' && row.decision === 'allow')).toHaveLength(3);
+      expect(afterOwner.approvals.filter(row => row.tool === 'intentions' && row.source === 'owner_intentions' && row.decision === 'allow')).toHaveLength(3);
       const fxResult = toolResult(afterOwner, 'tc-fx');
       expect(fxResult?.data?.message?.isError).toBe(true);
       const fxText = JSON.stringify(fxResult?.data?.message?.content ?? '');

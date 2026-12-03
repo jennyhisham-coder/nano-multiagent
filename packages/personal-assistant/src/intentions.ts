@@ -370,6 +370,7 @@ export class IntentionStore {
     const goal = input.goal.trim();
     if (!goal) throw new Error('Intention goal must not be empty');
     if (goal.length > MAX_GOAL_CHARS) throw new Error(`Intention goal exceeds ${MAX_GOAL_CHARS} characters`);
+    if (input.repeat && input.cue.kind === 'time') throw new Error('A fixed timestamp is one-shot; use a schedule for recurring times');
     const now = input.now ?? Date.now();
     if (input.expiresAt != null && input.expiresAt <= now) throw new Error('Intention expires_at must be in the future');
     const intention: StoredIntention = {
@@ -444,6 +445,7 @@ export class IntentionStore {
         urgent: patch.urgent !== undefined ? patch.urgent === true : current.urgent,
         updatedAt: now,
       };
+      if (next.repeat && next.cue.kind === 'time') throw new Error('A fixed timestamp is one-shot; use a schedule for recurring times');
       if (current.state === 'ready') {
         // Void the unaccepted firing: the wake it would have carried refers
         // to the old condition and must never be issued against the new one.
@@ -602,13 +604,16 @@ export class IntentionStore {
     return writeTransaction(this.db, () => {
       const current = this.get(agentId, id);
       if (!current || current.state !== 'issued') return undefined;
-      if (current.repeat) {
+      // Legacy ledgers could mark an absolute timestamp as repeating. Its
+      // only occurrence has now been consumed.
+      const repeats = current.repeat && current.cue.kind !== 'time';
+      if (repeats) {
         this.db.prepare("UPDATE intentions SET state='pending', ready_at=NULL, issued_at=NULL, cycles=cycles+1, updated_at=? WHERE id=?").run(now, id);
       } else {
         this.db.prepare("UPDATE intentions SET state='retired', closed_at=?, updated_at=? WHERE id=?").run(now, now, id);
       }
       const intention = this.get(agentId, id)!;
-      this.appendLog(intention, now, current.repeat ? 'completed_repeat' : 'retired', { cycles: intention.cycles });
+      this.appendLog(intention, now, repeats ? 'completed_repeat' : 'retired', { cycles: intention.cycles });
       return intention;
     });
   }

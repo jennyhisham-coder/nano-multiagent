@@ -1601,7 +1601,8 @@ export default class NanoRuntime {
         }
       }
       if (input.onlyIfIdle && (agent.status !== 'idle' || agent.inbox.nextTurn.length || agent.inbox.nextStep.length)) return { accepted: false, busy: true };
-      if (isProactiveWake && config) {
+      const isIntentionWake = input.source.kind === 'system' && input.source.channel === 'prospective_intention';
+      if ((isProactiveWake || isIntentionWake) && config) {
         const knowledgeSvc = await this.knowledgeRuntime;
         if (input.source.channel === 'proactive_nightly') {
           const ds = await knowledgeSvc.dreaming.nightlyStatus(config.agentId, this.clockNow());

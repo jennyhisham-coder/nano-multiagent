@@ -24,9 +24,9 @@ function makeGlobalConfig(agentId = 'pa'): AgentConfiguration {
 function externalEvent(overrides: Partial<StoredExternalEvent> = {}): StoredExternalEvent {
   return {
     event_id: 'evt_1', agent_id: 'pa', source_id: 'gmail-main', source_name: 'Gmail', source_type: 'gmail',
-    external_id: 'msg-1', title: 'Acme contract signed', summary: 'The Acme contract was signed today.',
-    occurred_at: '2027-03-15T12:01:00Z', received_at: T0, delivery_mode: 'silent_inbox',
-    payload: {}, dedupe_key: 'dedupe-1', read_at: null, acked_at: null,
+    external_event_id: 'msg-1', title: 'Acme contract signed', summary: 'The Acme contract was signed today.',
+    occurred_at: '2027-03-15T12:01:00Z', ingested_at: T0, delivery_mode: 'silent_inbox',
+    payload: {}, seq: 1, status: 'unread', acked_at: null,
     ...overrides,
   };
 }
@@ -77,6 +77,17 @@ describe('IntentionStore', () => {
     expect(parseIntentionCue({ kind: 'external_event', keywords: [' Contract '] })).toEqual({ kind: 'external_event', keywords: ['Contract'] });
     expect(store.counts('pa')).toEqual({ pending: 0, ready: 0, issued: 0, retired: 0, cancelled: 0, expired: 0 });
     store.close();
+  });
+
+  it('rejects repeating an absolute timestamp on both creation and revision', () => {
+    const store = new IntentionStore(':memory:');
+    try {
+      const cue = {kind:'time' as const, at:new Date(T0).toISOString()};
+      expect(() => store.create({agentId:'pa',goal:'One deadline',cue,repeat:true})).toThrow(/one-shot/);
+      const saved = store.create({agentId:'pa',goal:'One deadline',cue});
+      expect(() => store.update('pa',saved.id,{repeat:true})).toThrow(/one-shot/);
+      expect(store.get('pa',saved.id)?.repeat).toBe(false);
+    } finally { store.close(); }
   });
 
   it('runs the one-shot lifecycle pending -> ready -> issued -> retired exactly once', () => {

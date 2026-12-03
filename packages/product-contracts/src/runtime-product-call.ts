@@ -33,6 +33,13 @@ export const productCalls = {
   download_attachment:rpc(z.object({attachment_id:id,attachment_url:id.optional()}),
     z.object({attachment_id:id,local_path:id,file_name:text,content_type:text,byte_size:count,sha256:id})),
   events:rpc(z.object({action:z.enum(['list','read','ack','sources']),event_id:id.optional(),event_ids:ids.optional(),source_id:id.optional(),status:text.optional(),...page}),dataObject),
+  intentions:rpc(z.object({
+    action:z.enum(['create','update','list','cancel','complete','history']),
+    intention_id:id.optional(), goal:id.optional(), cue:dataObject.optional(),
+    evidence:z.array(z.object({kind:id,ref:id,note:text.optional()})).optional(),
+    expires_at:id.nullable().optional(), repeat:bool.optional(), urgent:bool.optional(),
+    status:id.optional(), limit:count.optional(),
+  }),dataObject),
   propose_event_source:rpc(z.object({action:z.enum(['create','update','disable','delete']),request_key:id,source_message_id:id,target_source_id:id.optional(),draft:dataObject}),dataObject),
   send_message:rpc(message,dataObject),
   send_user_message:rpc(message,dataObject),

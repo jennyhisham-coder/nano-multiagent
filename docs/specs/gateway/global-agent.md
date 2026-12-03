@@ -556,3 +556,10 @@ Global / PA 根主 Agent 派发一级后台 Worker（`delegate_worker(action="st
 - **WHEN** 主 Agent 尝试派发到未允许/已关闭/不可用的引擎（含默认首选已被节点关闭且省略 `runtime` 的情况）、超出模型白名单或不存在的模型、目标模型不支持的 `reasoning_effort`，或在默认首选为 DSH 时附带 `computer_request_ref` 且未指定外部 CLI 引擎
 - **THEN** 工具返回固定结构化拒绝 JSON（`{ ok: false, code, message, available_workers }`），不静默改用其他引擎、模型或推理强度执行
 - **AND** 若节点或 Agent 配置随后缩减并移除了某引擎，该 Agent 此前已启动并运行中的对应引擎 Worker 不被强行中止，`delegate_worker(send / stop)` 与 `read_worker` 继续正常工作
+
+### Scenario: 条件式前瞻约定
+
+- **GIVEN** 全局根会话已登记目标、触发条件和形成时的依据
+- **WHEN** 指定时间已到或入箱事件满足约定，且约定仍有效
+- **THEN** 宿主保存触发事实，依主人时区和根会话空闲状态仲裁，并在提交前核对同一输入的接受回执。进入会话时附带当前窗口尚未看到的正式记忆与主动策略。触发证据沿用无人值守审批边界。
+- **AND** 根会话可修改尚未提交的约定、取消过时事项，或在处理后显式结项。重复模式仅用于多次发生的外部事件；重复时间安排使用 Schedule。到期后收到空闲通知不能重新激活约定。

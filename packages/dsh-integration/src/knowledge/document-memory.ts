@@ -89,13 +89,16 @@ function latestWindowWakeBlocks(agent: Agent): { memoryTag?: string; policyBody?
     const message = messages[i]!;
     const source = message.source as { kind?: string; channel?: string };
     if (source.kind === 'compact-checkpoint') break;
-    if (source.kind !== 'nano-system' || (source.channel !== 'proactive_review' && source.channel !== 'proactive_nightly')) {
+    if (source.kind !== 'nano-system' || (source.channel !== 'proactive_review' && source.channel !== 'proactive_nightly' && source.channel !== 'prospective_intention')) {
       continue;
     }
-    const text = message.content
+    let text = message.content
       .filter((block): block is { type: 'text'; text: string } => block.type === 'text')
       .map(block => block.text)
       .join('\n');
+    // Only the host-inserted prefix represents wiki state. Goals and event titles
+    // below that boundary may quote tags from previous turns.
+    if (source.channel === 'prospective_intention') text = text.split('\nA prospective intention you registered earlier', 1)[0]!;
     if (memoryTag === undefined) {
       const match = text.match(/<updated-formal-memory complete="(?:true|preview)">\n[\s\S]*?\n<\/updated-formal-memory>/);
       if (match) memoryTag = match[0];

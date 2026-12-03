@@ -1,0 +1,20 @@
+$ vitest run apps/node/tests/prospective-intention-native.test.ts
+
+ RUN  v4.1.11 /workspace/nano-multiagent
+
+stdout | apps/node/tests/prospective-intention-native.test.ts > delivers a silent library event through the native root session with its current wiki policy, then retires it
+Registered int_680785032c1c state pending
+
+stdout | apps/node/tests/prospective-intention-native.test.ts > delivers a silent library event through the native root session with its current wiki policy, then retires it
+Ingested hold-42 delivery silent_inbox
+
+stdout | apps/node/tests/prospective-intention-native.test.ts > delivers a silent library event through the native root session with its current wiki policy, then retires it
+Verified native model input: Prepare a private pickup note.
+Audit after duplicate created -> ready -> issued -> retired
+
+ ✓ apps/node/tests/prospective-intention-native.test.ts > delivers a silent library event through the native root session with its current wiki policy, then retires it 4609ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:59:37
+   Duration  8.60s (transform 2.49s, setup 0ms, import 3.66s, tests 4.61s, environment 0ms)

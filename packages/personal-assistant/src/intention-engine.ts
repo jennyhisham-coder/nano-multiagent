@@ -293,6 +293,8 @@ export class IntentionEngine {
     const agentId = config.agentId;
     if (!this.options.available(agentId) || !this.options.store.lifecycle.allowed(agentId)) return;
     const nowMs = this.now();
+    // Idle notifications can arrive after the deadline but before the next tick.
+    this.options.intentions.expireDue(agentId, nowMs);
     const quiet = isQuietHoursAt(nowMs, resolveEffectiveTimeZone(this.options.store.ownerTimezone));
     // Urgent first (stable for ready order): a deferred intention must never
     // occupy the per-pass attempt budget ahead of an urgent one.

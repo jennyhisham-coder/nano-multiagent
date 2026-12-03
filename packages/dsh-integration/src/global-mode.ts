@@ -285,7 +285,7 @@ Use intentions to register a durable future commitment of the form "when X happe
             note: { type: 'string' },
           }, required: ['kind', 'ref'], additionalProperties: false,
         } },
-        repeat: { type: 'boolean', description: 'For create/update: when true, completing an issued firing returns the intention to pending for the next cue; default false (one-shot, retires after completion).' },
+        repeat: { type: 'boolean', description: 'For external_event cues only. For create/update: when true, completing an issued firing returns the intention to pending for the next cue; default false (one-shot, retires after completion).' },
         urgent: { type: 'boolean', description: 'For create/update: set true only when the owner explicitly marks this intention urgent; urgent intentions may surface during quiet hours (22:00-08:00 owner-local). Never infer urgency yourself.' },
         expires_at: { type: ['string', 'null'], description: 'For create/update: optional ISO deadline; a pending/ready intention that reaches it expires without firing. For update, null clears the deadline.' },
         intention_id: { type: 'string', description: 'Required for cancel, complete and update; optional filter for history.' },
@@ -314,7 +314,7 @@ Use intentions to register a durable future commitment of the form "when X happe
           const start = evts.findLast(event => event.type === 'turn/start')?.seq ?? -1;
           const hasExternalEvent = evts.some(event =>
             event.seq > start && event.type === 'user/message' &&
-            event.data.source?.kind === 'nano-system' && String(event.data.source.channel) === 'external_event');
+            event.data.source?.kind === 'nano-system' && ['external_event','prospective_intention'].includes(String(event.data.source.channel)));
           if (hasExternalEvent) {
             throw new Error(tool.name === 'intentions'
               ? ((args as { action?: string }).action === 'update'
