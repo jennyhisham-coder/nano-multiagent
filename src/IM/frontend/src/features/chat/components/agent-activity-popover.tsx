@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { bindAnchoredPopover } from "./bind-anchored-popover";
 import { useTranslation } from "../../../i18n";
 import { subscribeUserStream } from "../../../realtime/user-stream";
-import { hasSessionRecords, workerRuntimeNames, refreshReadyWork, workBase, workRequest, type WorkActivity } from "../../settings/agents/agent-work-api";
+import { hasSessionRecords, workerRuntimeNames, refreshReadyWork, workReads, workRequest, type WorkActivity } from "../../settings/agents/agent-work-api";
 import "./agent-activity-popover.css";
 
 export interface AgentActivityAnchor {
@@ -26,10 +26,9 @@ export function AgentActivityPopover({anchor, nodeName, canConfigure, fallbackRu
   const {t} = useTranslation();
   const card = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(true);
-  const path = `${workBase(anchor.agentId)}/activity`;
   const activity = useQuery({
     queryKey: ["chat-work-activity", anchor.agentId],
-    queryFn: ({signal}) => workRequest<WorkActivity>(path, signal),
+    queryFn: ({signal}) => workRequest(workReads.activity(anchor.agentId),signal),
     refetchInterval: 15_000,
     retry: false,
   });
@@ -37,7 +36,7 @@ export function AgentActivityPopover({anchor, nodeName, canConfigure, fallbackRu
     queryKey: ["chat-work-activity-list", anchor.agentId, activity.data?.revision],
     enabled: false,
     initialPageParam: activity.data?.next_cursor ?? "",
-    queryFn: ({signal, pageParam}) => workRequest<WorkActivity>(`${path}?after_session=${encodeURIComponent(pageParam)}`, signal),
+    queryFn: ({signal, pageParam}) => workRequest(workReads.activity(anchor.agentId,{after_session:pageParam}),signal),
     getNextPageParam: page => page.next_cursor ?? undefined,
     retry: false,
   });
@@ -99,13 +98,13 @@ export function AgentActivityPopover({anchor, nodeName, canConfigure, fallbackRu
             <code className="chat-agent-activity-id">{anchor.agentId}</code>
           </div>
         </div>
-        {canConfigure && data && !activity.isError && <Link to={`${profile}?view=config`} className="chat-agent-activity-icon"
+        {canConfigure && data && <Link to={`${profile}?view=config`} className="chat-agent-activity-icon"
           aria-label={label("config")} title={label("config")}><Settings size={17} /></Link>}
         <button className="chat-agent-activity-icon" type="button" onClick={onClose}
           aria-label={label("close")}><X size={17} /></button>
       </header>
       {nodeName && <dl className="chat-agent-activity-computer"><dt>{label("computer")}</dt><dd>{nodeName}</dd></dl>}
-      {activity.isError ? (
+      {activity.isError && !data ? (
         fallbackRuntimeState ? (
           <div className="chat-agent-activity-state">
             <div>
@@ -119,6 +118,11 @@ export function AgentActivityPopover({anchor, nodeName, canConfigure, fallbackRu
           </div>
         )
       ) : <>
+        {activity.isError && (
+          <div className="chat-agent-activity-error" role="status">
+            {label("unavailable")} <button type="button" onClick={() => void refresh()}>{label("retry")}</button>
+          </div>
+        )}
         <div className="chat-agent-activity-state">
           <div><span>{label("main")}</span>{mainSyncing ? spinner : <strong>{label(mainStatus)}</strong>}</div>
           {online && ["running", "waiting_permission"].includes(mainStatus) && data.latest_tool && <p className="chat-agent-activity-tool">
@@ -148,7 +152,7 @@ export function AgentActivityPopover({anchor, nodeName, canConfigure, fallbackRu
             disabled={extra.isFetching} onClick={() => extra.data ? void extra.fetchNextPage() : void extra.refetch()}>{label("more")}</button>}
         </div>
       </>}
-      {data && !activity.isError && <footer><Link to={`${profile}?view=work`}>{label("open")}<ArrowUpRight size={16} aria-hidden="true" /></Link></footer>}
+      {data && <footer><Link to={`${profile}?view=work`}>{label("open")}<ArrowUpRight size={16} aria-hidden="true" /></Link></footer>}
     </div>,
     document.body,
   );

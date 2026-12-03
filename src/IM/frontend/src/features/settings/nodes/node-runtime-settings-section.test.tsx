@@ -4,14 +4,14 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setLanguage } from "../../../i18n";
 import { NodeRuntimeSettingsSection } from "./node-runtime-settings-section";
-import type { CapabilitySnapshot } from "../agents/im-agent-config-api";
 import * as agentApi from "../agents/im-agent-config-api";
 
-const sampleCaps: CapabilitySnapshot = {
+const sampleCaps: Awaited<ReturnType<typeof agentApi.getNodeCapabilities>> = {
   node_id: "node-1",
   node_name: "Studio Mac",
   node_status: "online",
-  model_options: [
+  fixed_tools:[], inherited_approval_rules:null,
+  models: [
     { name: "deepseek:chat", display_name: "DeepSeek Chat", provider: "deepseek" },
     { name: "deepseek:reasoner", display_name: "DeepSeek Reasoner", provider: "deepseek" },
   ],
@@ -159,5 +159,30 @@ describe("NodeRuntimeSettingsSection", () => {
       </QueryClientProvider>,
     );
     expect(screen.getByText(/电脑正在升级切换或恢复中/)).toBeInTheDocument();
+  });
+
+  it("preserves unsaved runtime selections when a background capabilities refetch fails", async () => {
+    const user = userEvent.setup();
+    const getCaps = vi.spyOn(agentApi, "getNodeCapabilities").mockResolvedValue(sampleCaps);
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <NodeRuntimeSettingsSection nodeId="node-1" canManage={true} offline={false} />
+      </QueryClientProvider>,
+    );
+
+    const section = await screen.findByTestId("node-runtime-settings");
+    const codex = await within(section).findByRole("checkbox", { name: /Codex CLI/ });
+    expect(codex).not.toBeChecked();
+    await user.click(codex);
+    expect(codex).toBeChecked();
+
+    getCaps.mockRejectedValueOnce(new Error("transient timeout"));
+    await qc.invalidateQueries({ queryKey: ["settings", "node-capabilities", "node-1"] });
+
+    expect(await within(section).findByRole("status")).toHaveTextContent(/刷新节点能力目录失败/);
+    expect(within(section).getByRole("checkbox", { name: /Codex CLI/ })).toBeChecked();
+    expect(within(section).getByRole("button", { name: "保存设置" })).toBeEnabled();
+    getCaps.mockRestore();
   });
 });

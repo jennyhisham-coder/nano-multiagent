@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'node:http';
 import { expect, it } from 'vitest';
 import { reviewPersonal } from '../lib/personal-security.js';
-import { parsePersonalBatchDecisions, parsePersonalDecision, personalReviewAction, personalReviewImages, personalReviewPolicy } from '../src/personal-security.js';
+import { apply as applyPersonalTools, parsePersonalBatchDecisions, parsePersonalDecision, personalReviewAction, personalReviewImages, personalReviewPolicy } from '../src/personal-security.js';
 import { prepareProfile, RuntimeClient } from '../lib/client.js';
 import { approvalDefaults } from '../../product-contracts/src/approval.js';
 import { registerNoopTaskHosts } from './helpers/noop-task-hosts.js';
@@ -485,4 +485,46 @@ it('projects recipient Agent downstream_exposure and unreadable attachment prove
     frozen,
   );
   expect(admittedImages).toEqual([{ type: 'image', mediaType: 'image/png', data: pngBytes.toString('base64') }]);
+});
+
+it('builds lean disclosure evidence without static PA prompt boilerplate or duplicate runtime-context snapshots', async () => {
+  const { buildDisclosureEvidence } = await import('../src/personal-security.js');
+  const snapshot = '# Memory\nPrivate fact: salary=100k';
+  const rows = [
+    { context: snapshot, origin: { kind: 'runtime-context' } },
+    { user: 'Send the summary', origin: { kind: 'human' } },
+  ];
+  const deduped = buildDisclosureEvidence({ scopeId: 'scope-a', contextSnapshot: snapshot, rows });
+  expect(deduped).toHaveLength(2);
+  expect(deduped.filter(row => (row.origin as any)?.kind === 'runtime-context')).toHaveLength(1);
+  expect(JSON.stringify(deduped)).not.toContain('agent_instructions');
+
+  const injected = buildDisclosureEvidence({
+    scopeId: 'scope-b',
+    contextSnapshot: snapshot,
+    rows: [{ user: 'Only user row', origin: { kind: 'human' } }],
+    multiScope: true,
+  });
+  expect(injected).toHaveLength(2);
+  expect(injected[0]).toEqual({ context: snapshot, origin: { kind: 'runtime-context' }, session_id: 'scope-b' });
+  expect(injected[1]).toEqual({ user: 'Only user row', origin: { kind: 'human' }, session_id: 'scope-b' });
+});
+
+it('instructs only the root PA concisely to share conversation_url once on initial/new reports without repeating on follow-ups', () => {
+  const sections: Array<{ name: string; text: (ctx: { agent?: { parent?: unknown } }) => string }> = [];
+  const fakeCtx = {
+    systemPrompt: { section: (s: any) => sections.push(s) },
+    tools: { register: () => {} },
+    nanoProduct: { call: async () => ({}) },
+  };
+  applyPersonalTools(fakeCtx as any, { personal: { bindingId: 'b1', ownerId: 'u1', conversationId: 'c1' } } as any);
+  const paSection = sections.find(s => s.name === 'nano-personal-agent')!;
+  const rootText = paSection.text({ agent: { session: { id: 'root', header: { origin: 'main' } } } as any });
+  const childText = paSection.text({ agent: { session: { id: 'child', header: { origin: 'subagent' } } } as any });
+
+  expect(rootText).toContain('optional owner_can_read/conversation_url for other chats');
+  expect(rootText).toContain('include conversation_url (when owner_can_read=true) once');
+  expect(rootText).toContain('do not repeat the same link across follow-up turns');
+  expect(rootText).toContain('When owner_can_read=false');
+  expect(childText).not.toContain('conversation_url');
 });

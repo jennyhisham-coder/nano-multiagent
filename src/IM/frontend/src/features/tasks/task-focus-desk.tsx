@@ -1,3 +1,4 @@
+import type { TaskGraphOperation } from '@nano/product-contracts/im-task-http';
 import { randomUuid } from "../../random-uuid";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -14,7 +15,7 @@ import {
   taskGraphUrl,
   useTaskFocus,
   applyTaskOperations,
-  writeTaskGraph,
+  createTaskGraph,
   type TaskFocusGoalItem,
   type TaskFocusScope,
   type TaskFocusSection,
@@ -196,7 +197,7 @@ export function TaskFocusDesk({
     if (!trimmed || !targetChatId) return;
     setBusyCardKey("quick-capture");
     try {
-      await writeTaskGraph("", {
+      await createTaskGraph({
         title: trimmed,
         conversation_id: targetChatId,
         mode: "none",
@@ -218,7 +219,7 @@ export function TaskFocusDesk({
 
   async function runCardAction(
     item: TaskGraphSummary,
-    operations: Record<string, unknown>[],
+    operations: TaskGraphOperation[],
     toastMsg: string,
     after?: () => void,
   ) {
@@ -868,7 +869,7 @@ export function TaskFocusDesk({
           <div className="tasks-calm-zero" role="status">
             {t("tasks.loading")}
           </div>
-        ) : focusQuery.isError ? (
+        ) : focusQuery.isError && focus === undefined ? (
           <div className="tasks-notice" role="alert">
             <span>{t("tasks.readFailed")}</span>
             <button type="button" className="tasks-pill-btn" onClick={() => void focusQuery.refetch()}>
@@ -879,7 +880,17 @@ export function TaskFocusDesk({
           <div className="tasks-calm-zero" role="alert">
             {t("tasks.unavailable")}
           </div>
-        ) : lens === "goals" ? (
+        ) : (
+          <>
+            {focusQuery.isError && (
+              <div className="tasks-notice" role="status">
+                <span>{t("tasks.readFailed")}</span>
+                <button type="button" className="tasks-pill-btn" onClick={() => void focusQuery.refetch()}>
+                  {t("tasks.refresh")}
+                </button>
+              </div>
+            )}
+            {lens === "goals" ? (
           <section aria-label={t("tasks.focus.goalsTitle")}>
             <div className="tasks-section-head">
               <h2 className="tasks-section-title">
@@ -1059,6 +1070,8 @@ export function TaskFocusDesk({
                 )}
               </section>
             )}
+          </>
+        )}
           </>
         )}
       </div>
