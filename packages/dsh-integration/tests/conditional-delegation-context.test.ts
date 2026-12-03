@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import type { RuntimeClient } from '../lib/client.js';
 import { nativeRuntimeHome } from './helpers/native-runtime-home.js';
@@ -18,14 +19,17 @@ import { appendFile } from 'node:fs/promises';
 export const name = 'delegation-context-probe';
 export const inject = ['llm'];
 export function apply(ctx) {
-  const started = new Set();
+  let step = 0;
   ctx.on('llm/stream', async function* (request) {
     const { sessionId, system, messages } = request;
     await appendFile(process.env.DSH_HOME + '/requests.jsonl', JSON.stringify({ sessionId, system, messages }) + '\\n');
-    if (!started.has(sessionId)) {
-      started.add(sessionId);
+    if (++step === 1) {
       yield { type: 'block-end', index: 0, block: { type: 'tool-call', id: 'read-body', name: 'inbox',
         arguments: JSON.stringify({ action: 'read', target: 'c_review' }) } };
+      yield { type: 'finish', reason: { kind: 'tool-calls' } };
+    } else if (step === 2 && sessionId === 'enabled-pa') {
+      yield { type: 'block-end', index: 0, block: { type: 'tool-call', id: 'load-procedure', name: 'skill',
+        arguments: JSON.stringify({ name: 'nano-proactive-care' }) } };
       yield { type: 'finish', reason: { kind: 'tool-calls' } };
     } else {
       yield { type: 'block-end', index: 0, block: { type: 'text', text: 'Checked the inbox page.' } };
@@ -48,6 +52,7 @@ export function apply(ctx) {
       agentId, mode: 'global', revision: '1', workspace: home,
       ...(personal ? { personal: { bindingId: agentId, ownerId: 'owner', conversationId: 'dm', epoch: 1 } } : {}),
       provider: 'deepseek-official', model: 'deepseek-flash', toolAllowlist: ['inbox', 'task_graph', 'skill'],
+      skillRoots: [{ source: 'builtin', path: fileURLToPath(new URL('../../personal-assistant/assets/skills/', import.meta.url)) }],
       features: { proactive_planning: enabled, task_graph: true },
       approval: { dangerouslySkipPermissions: true },
     }] });
@@ -61,7 +66,8 @@ export function apply(ctx) {
     const records = (await readFile(join(home, 'requests.jsonl'), 'utf8')).trim().split('\n')
       .map(line => JSON.parse(line) as { sessionId: string; messages: unknown[]; system?: string });
     const requests = records.filter(record => record.sessionId === agentId);
-    expect(requests).toHaveLength(2);
+    expect(requests).toHaveLength(personal && enabled ? 3 : 2);
+    if (personal && enabled) expect(JSON.stringify(requests[2].messages)).toContain('Before attempting publication');
     expect(JSON.stringify(requests[0].messages)).not.toContain(approved);
     expect(JSON.stringify(requests[1].messages)).toContain(approved);
     expect(JSON.stringify(requests[1]).includes('Conditional owner delegations')).toBe(personal && enabled);
