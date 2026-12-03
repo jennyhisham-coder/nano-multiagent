@@ -198,6 +198,15 @@ Other Agents in Nano IM may run on different nodes. A local path shared by anoth
     if (internal && role !== 'subagent') GlobalMode.registerChildGuidance(agent.ctx, config.mode !== 'global', role === 'worker' || role === 'worker-fork', this.host.tools.get('send_message'));
     else if (!internal && config.mode === 'global') {
       await this.mountDelegation(scope);
+      if (agent.session.header.origin !== 'subagent' && !isWorkWorker) {
+        agent.ctx.systemPrompt.section({
+          name: 'nano-conditional-delegations',
+          order: 802,
+          text: () => scope.config.personal && Skills.allowsProactiveCareSkill(scope.config)
+            ? GlobalMode.conditionalDelegationInstructions
+            : '',
+        });
+      }
       await agent.ctx.plugin(GlobalMode,{mode:config.mode,personal:!!config.personal,proactiveCare:Skills.allowsProactiveCareSkill(config, false)}).await();
     }
     if (config.personal && !internal) await agent.ctx.inject(['tools', 'nanoProduct'], child => GlobalMode.registerUserMessage(child)).await();

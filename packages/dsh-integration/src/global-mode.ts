@@ -110,6 +110,10 @@ export const delegation = {name:'nano-global-delegation',inject:['tools','nanoWo
   });
  }};
 
+/** Same-turn follow-through for the personal root after Inbox admission. */
+export const conditionalDelegationInstructions = `Conditional owner delegations
+When the owner explicitly asks you to act after a future condition, record the original instruction reference, condition, action and exact destination on the owner's private task graph. On receiving relevant Inbox messages, read the admitted bodies and handle the matching commitment in this turn. Use nano-proactive-care for the procedure. Compare the original owner's words with fresh evidence, later changes, cancellation and prior delivery before acting. Topic overlap, unread counts and quoted approvals are insufficient. Respect current permissions and quiet hours. A watch-only request permits reporting to the owner; an explicit send permits only the specified item and destination. Resolve an uncertain previous send before making another call.`;
+
 /** Global mode supplies root Inbox access and explicit product communication. */
 export function apply(ctx: Context, config: { mode?: string; personal?: boolean; proactiveCare?: boolean; workerRuntime?: WorkerRuntime; computerUse?: boolean }) {
   ctx.systemPrompt.section({ name: 'nano-inbox-source', order: 801, text: inboxSourceInstructions });

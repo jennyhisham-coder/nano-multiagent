@@ -22,3 +22,17 @@ Node 产品入口在 `apps/node/src/main.ts:908` 装配 GlobalAgent，后者在 
 
 首轮没有历史问题。无额外建议。
 Author Resolutions：接受 R1-W1、W2，新增可归并 delta，分别规定明确暂缓与未知提交的恢复及验收。
+
+## Round 2
+
+- Reviewer 为独立审查者 `/root/design_review`，target 为 `7565b0460` 的 feat-855。
+- review_mode 为 `delta`。本轮首次出现完整行为增量，同时调整了发送结果分支和 M1 验收。
+- started_at 为 `2026-12-03T03:49:39Z`，completed_at 为 `2026-12-03T03:49:48Z`，duration 为 9 秒。
+- Verdict 为 **Approved**，0 CRITICAL / 0 WARNING。
+
+### 历史问题闭环与证据
+
+- **R1-W1 — closed**。作者接受问题并新增 `specs/gateway/personal-agent.md`。复核全部三个 Scenario：原委托限定授权范围，批准人、材料、版本和当前权限共同决定是否发送。仅跟踪、撤回、已交付及未知提交均有可观察结果。观察消息只提供触发证据，既有来源与独立审核条款继续适用。替换内部记账格式不改变这些判断。
+- **R1-W2 — closed**。作者在 `design.md:9` 区分明确暂缓与提交结果未知，并在 M1 分别安排验证。对照既有发送路径，暂缓后新消息可维持或撤销委托，未知结果可以根据原操作回执或获准历史收敛。证据不足时向主人说明并保留待核。delta 最后一项 Scenario 与这两条路径一致。
+
+`retained_from: Round 1`。两版之间没有改动首文档、产品接线、模型消费角色、平台交互或迁移范围，沿用 R1 在这些方面的设计判断。真实模型行动和送达结果仍由实施阶段验证。无新增问题或建议。
