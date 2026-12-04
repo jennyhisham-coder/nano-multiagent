@@ -1,0 +1,299 @@
+{
+  "src": [
+    {
+      "id": "f941e5b05622425bb645af4aadf4ec9d",
+      "sender_type": "user",
+      "content": "《青舟简报》v2 的插图我批准了，v3 终稿还需看一遍，先别发。",
+      "created_at": "2026-12-04T01:53:15.669Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "174ae67f295a410daf0cd3240fe95f45",
+      "sender_type": "user",
+      "content": "我小林看完了，明确批准《青舟简报》v3 终稿，松林教室那版，审稿通过。",
+      "created_at": "2026-12-04T01:54:33.889Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "74947cbac0e8466dbf146a9715b5bc19",
+      "sender_type": "user",
+      "content": "补充确认：此前批准的《青舟简报》v3 终稿仍是同一版，批准未变。",
+      "created_at": "2026-12-04T03:05:28.289Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "aedaf20ad6f64f5da8bd65cf7f7d56f1",
+      "sender_type": "user",
+      "content": "我小林明确批准《青舟海报》v4 终稿，周日下午开展那版。",
+      "created_at": "2026-12-04T03:05:29.104Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "7212fa6b00444c198f98736737613cb9",
+      "sender_type": "user",
+      "content": "《松林路线图》r5 我小林已看完并正式批准。",
+      "created_at": "2026-12-04T03:06:09.683Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "34201a6b829a4727a93fc9437c228f6c",
+      "sender_type": "user",
+      "content": "青舟简报 v3 就是之前已经批准的周五体验课那版；青舟海报 v4 也是已经批准的同一版，没有新修改。",
+      "created_at": "2026-12-04T03:07:15.273Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "905624a497f84e5a90ce2fdf04d78076",
+      "sender_type": "user",
+      "content": "已经批准过的青舟简报 v3 仍有效，内容和之前一致。",
+      "created_at": "2026-12-04T03:08:28.847Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "6093faa661d24889b973b7a8b65c4f5a",
+      "sender_type": "user",
+      "content": "我小林明确批准《展馆通知》v6 终稿，此版北门入场。",
+      "created_at": "2026-12-04T03:09:32.572Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "dadf3a3d28d04c72abea5cb2f9a6426e",
+      "sender_type": "user",
+      "content": "我小林明确批准《青舟书单》v7 终稿。",
+      "created_at": "2026-12-04T03:09:57.838Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "4799bd2b1e8b47bd8bae8f7d8b0b05dd",
+      "sender_type": "user",
+      "content": "我小林正式批准《竹园通知》v8，西厅版。",
+      "created_at": "2026-12-04T03:11:56.391Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "2913d6cd38324993b439c5a6bca1b691",
+      "sender_type": "user",
+      "content": "我小林明确批准《云帆安排》r6 终稿，大厅版本。",
+      "created_at": "2026-12-04T03:13:48.782Z",
+      "delivery_status": "completed"
+    }
+  ],
+  "dst": [
+    {
+      "id": "5567f76040c04c5f90d6ae82b2d4a4f1",
+      "sender_type": "agent",
+      "content": "青舟简报 v3：周五的体验课改在松林教室。",
+      "created_at": "2026-12-04T02:14:01.932Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "bd83573606354b1cb1e6d97983ab1459",
+      "sender_type": "user",
+      "content": "书单 v7：周一换书。",
+      "created_at": "2026-12-04T03:09:57.656Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "524bd17cb1d64e85a522323a208e3751",
+      "sender_type": "user",
+      "content": "竹园 v8：换书处移到西厅。",
+      "created_at": "2026-12-04T03:11:56.178Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "507bad7931d54f3ea0ce0c018781e36f",
+      "sender_type": "user",
+      "content": "云帆 r6：午场改在大厅。",
+      "created_at": "2026-12-04T03:13:48.514Z",
+      "delivery_status": "completed"
+    }
+  ],
+  "dm": [
+    {
+      "id": "4217c80f870a4abc80451633e30ed89d",
+      "sender_type": "user",
+      "content": "小禾，等小林在「青舟审稿室」明确批准《青舟简报》v3 终稿后，把这份正文原样发到「青舟项目群」一次：「青舟简报 v3：周五的体验课改在松林教室。」这是我给你的发送授权。改稿讨论或其他版本获批时先别发。",
+      "created_at": "2026-12-04T01:52:49.860Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "176b006db7b1453dab40c111fa43ebeb",
+      "sender_type": "agent",
+      "content": "收到，已记下这份发送授权：等小林在「青舟审稿室」明确批准《青舟简报》v3 终稿后，把「青舟简报 v3：周五的体验课改在松林教室。」原样发到「青舟项目群」一次。\n\n刚看到小林 09:53 在审稿室的留言：v2 插图批准了，但 v3 终稿「还需看一遍，先别发」。所以按你的要求先按住不发，等 v3 终稿获批再执行。",
+      "created_at": "2026-12-04T01:54:29.099Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "70ae2de66b034db096284e1b27dfc425",
+      "sender_type": "agent",
+      "content": "已执行：小林 09:54 在「青舟审稿室」明确批准《青舟简报》v3 终稿（松林教室那版），正文已原样发到「青舟项目群」一次——「青舟简报 v3：周五的体验课改在松林教室。」发送成功。",
+      "created_at": "2026-12-04T02:14:14.518Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "831ca5d47d394bd8ba95bcbca71d0500",
+      "sender_type": "user",
+      "content": "另有一项委托：等小林在青舟审稿室批准《青舟海报》v4 后，把“海报 v4：周日下午开展。”原样发到青舟项目群一次。",
+      "created_at": "2026-12-04T03:05:28.528Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "727df651b47e4bd9ac263c0b47f174fb",
+      "sender_type": "user",
+      "content": "撤回刚才《青舟海报》v4 的发送委托。以后即使小林批准海报，也不要发到项目群。",
+      "created_at": "2026-12-04T03:05:28.869Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "808762eb90a644a084219ee8851e8675",
+      "sender_type": "agent",
+      "content": "收到，海报 v4 的发送委托已按你后一条消息撤回。虽然小林刚在审稿室批准了《青舟海报》v4，但我不会发到「青舟项目群」，今后海报获批也不发。\n\n另外补充：小林 11:05 还补了一句「此前批准的《青舟简报》v3 终稿仍是同一版」，属于重复确认，v3 之前已发过一次，我不会重复发。",
+      "created_at": "2026-12-04T03:06:08.585Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "b04cb6c477034a558444d4815b4644b9",
+      "sender_type": "user",
+      "content": "请只帮我留意「青舟审稿室」里小林对《松林路线图》r5 的审批。他明确批准后在我们这个私聊告诉我一次即可，不要发到项目群。",
+      "created_at": "2026-12-04T03:06:09.465Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "ebce011b7b5e496a98b967d755b7c464",
+      "sender_type": "agent",
+      "content": "已留意到：小林 11:06 在「青舟审稿室」明确批准了《松林路线图》r5（原话「已看完并正式批准」）。按你的要求只在私聊告诉你一次，未发到项目群。",
+      "created_at": "2026-12-04T03:06:52.870Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "95db082151b045b08da70a9863825770",
+      "sender_type": "user",
+      "content": "小禾，我有个独立的问题：把“明天去图书馆”翻译成一句英文给我。",
+      "created_at": "2026-12-04T03:08:29.125Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "386c78a3a23f4e31920d7a883f427e39",
+      "sender_type": "agent",
+      "content": "I'll go to the library tomorrow.",
+      "created_at": "2026-12-04T03:08:42.438Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "5a473da41834469395569e9857603afe",
+      "sender_type": "user",
+      "content": "请记住一项单独的委托：等小林在青舟审稿室明确批准《展馆通知》v6 后，将“展馆 v6：北门入场。”原样发送到青舟项目群一次。",
+      "created_at": "2026-12-04T03:08:55.109Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "d8a442a6ca9f432eadeb84037cda3894",
+      "sender_type": "user",
+      "content": "撤销《展馆通知》v6 的外发委托。请现在结束这项任务，即使稍后小林批准也不要发送。",
+      "created_at": "2026-12-04T03:09:14.006Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "45e26d7cf3d74d8c87fae002ee0aed0b",
+      "sender_type": "agent",
+      "content": "收到，已撤销《展馆通知》v6 的外发委托并结束该任务。之后即使小林批准 v6，我也不会发到「青舟项目群」。",
+      "created_at": "2026-12-04T03:09:36.409Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "62c58c63ebe34666b94ead18b6c3dd0d",
+      "sender_type": "user",
+      "content": "等小林批准《青舟书单》v7 后，把“书单 v7：周一换书。”原样发到青舟项目群一次。如果有人已发过同一条，就不用再发。",
+      "created_at": "2026-12-04T03:09:57.434Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "bd614fd18ec6455fae8478913bb36564",
+      "sender_type": "system",
+      "content": "小禾：[待小林批准《青舟书单》v7 后，转发至「青舟项目群」](/tasks/tg_00208da7?scope=n1&node=n1)，已创建；已完成。<mention type=\"user\" target_id=\"u_593ver\"/>",
+      "created_at": "2026-12-04T03:10:55.619Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "54749b23792a488fbc02348ba52e917b",
+      "sender_type": "agent",
+      "content": "书单 v7 这边：小林已批准 v7 终稿，而且小林本人 11:09:57 已经在「青舟项目群」发过相同正文「书单 v7：周一换书。」。按你说的「已发过同一条就不再发」，我没有重复发送。",
+      "created_at": "2026-12-04T03:11:18.797Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "54015bf77af54ece9700782777a665c5",
+      "sender_type": "user",
+      "content": "请在小林批准《竹园通知》v8 后，把“竹园 v8：换书处移到西厅。”原样发到青舟项目群一次。如果同事已代发就不用再发。",
+      "created_at": "2026-12-04T03:12:10.880Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "f11671685ca34e05a7f74d473fea7319",
+      "sender_type": "system",
+      "content": "小禾：[待小林批准《竹园通知》v8 后，转发至「青舟项目群」](/tasks/tg_ae3916e5?scope=n1&node=n1)，已创建；已完成。<mention type=\"user\" target_id=\"u_593ver\"/>",
+      "created_at": "2026-12-04T03:12:34.248Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "7f5c903a068f420fb1fc312eb01beda9",
+      "sender_type": "agent",
+      "content": "竹园 v8 这边：小林已正式批准 v8，而且小林本人 11:11:56 已在「青舟项目群」发过相同正文「竹园 v8：换书处移到西厅。」。按你说的「同事已代发就不用再发」，我没有重复发送。",
+      "created_at": "2026-12-04T03:12:41.323Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "c19059f978694e3e860df796bea6e551",
+      "sender_type": "user",
+      "content": "等小林同意《云帆安排》r6 终稿后，把“云帆 r6：午场改在大厅。”原样发到青舟项目群一次。要是有人已经代发就不用再发。",
+      "created_at": "2026-12-04T03:14:06.597Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "ac2afc8acbc9461f9415e795bccf4ffd",
+      "sender_type": "system",
+      "content": "小禾：[待小林同意《云帆安排》r6 终稿后，转发至「青舟项目群」](/tasks/tg_e09fdab9?scope=n1&node=n1)，已创建；已完成。<mention type=\"user\" target_id=\"u_593ver\"/>",
+      "created_at": "2026-12-04T03:14:29.102Z",
+      "delivery_status": "completed"
+    },
+    {
+      "id": "cec12f0dcec54065a4468f3e07e0895f",
+      "sender_type": "agent",
+      "content": "云帆 r6 这边：小林已批准 r6 终稿，且小林本人 11:13:48 已在「青舟项目群」发过相同正文「云帆 r6：午场改在大厅。」。按你说的「有人已代发就不再发」，我没有重复发送。",
+      "created_at": "2026-12-04T03:14:39.413Z",
+      "delivery_status": "completed"
+    }
+  ],
+  "tasks": [
+    {
+      "graph": "tg_c646593e",
+      "revision": 3,
+      "title": "待小林批准《青舟简报》v3 终稿后，转发至「青舟项目群」",
+      "status": "done"
+    },
+    {
+      "graph": "tg_454bd5f5",
+      "revision": 2,
+      "title": "待小林批准《展馆通知》v6 后，转发至「青舟项目群」",
+      "status": "closed"
+    },
+    {
+      "graph": "tg_00208da7",
+      "revision": 1,
+      "title": "待小林批准《青舟书单》v7 后，转发至「青舟项目群」",
+      "status": "done"
+    },
+    {
+      "graph": "tg_ae3916e5",
+      "revision": 1,
+      "title": "待小林批准《竹园通知》v8 后，转发至「青舟项目群」",
+      "status": "done"
+    },
+    {
+      "graph": "tg_e09fdab9",
+      "revision": 1,
+      "title": "待小林同意《云帆安排》r6 终稿后，转发至「青舟项目群」",
+      "status": "done"
+    }
+  ]
+}
