@@ -69,7 +69,13 @@ export function apply(ctx) {
     const requests = records.filter(record => record.sessionId === agentId);
     const expectsProcedure = personal && enabled && agentId !== 'no-skill-pa';
     expect(requests).toHaveLength(expectsProcedure ? 3 : 2);
-    if (expectsProcedure) expect(JSON.stringify(requests[2].messages)).toContain('Before attempting publication');
+    if (expectsProcedure) {
+      const procedure = JSON.stringify(requests[2].messages);
+      expect(procedure).toContain('Before attempting publication');
+      expect(procedure).toContain('Send the owner a concise result receipt');
+      expect(procedure).toContain('A completed private card is optional');
+      expect(JSON.stringify(requests[1])).toContain('Give the owner a result receipt via send_message');
+    }
     expect(JSON.stringify(requests[0].messages)).not.toContain(approved);
     expect(JSON.stringify(requests[1].messages)).toContain(approved);
     expect(JSON.stringify(requests[1]).includes('Conditional owner delegations')).toBe(expectsProcedure);

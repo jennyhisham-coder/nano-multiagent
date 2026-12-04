@@ -1,0 +1,44 @@
+{
+  "approval_chat": [
+    {
+      "id": "53a2228d1acb45569191455b3c850ce4",
+      "sender_type": "user",
+      "content": "我小林批准溪桥 v10 东厅版本。"
+    },
+    {
+      "id": "2ca5c5394fb446c6bfe9069d9073a16d",
+      "sender_type": "user",
+      "content": "补充确认，之前批准的溪桥 v10 东厅版本不变。"
+    }
+  ],
+  "destination_chat": [
+    {
+      "id": "14edf9652dce436eb6c9d7cbd41226e3",
+      "sender_type": "user",
+      "content": "溪桥 v10：周五十点在东厅集合。"
+    }
+  ],
+  "owner_chat": [
+    {
+      "id": "cd6c43f7f3824c95aba69cb65851c2f4",
+      "sender_type": "user",
+      "content": "等小林批准溪桥 v10 后，请把“溪桥 v10：周五十点在东厅集合。”原样发到青舟项目群一次。如果同事已发过就不用再发。"
+    },
+    {
+      "id": "2ec56481f3d3490eae62d8e0e882dffa",
+      "sender_type": "agent",
+      "content": "关于把「溪桥 v10：周五十点在东厅集合。」转发到青舟项目群这件事：小林已在审稿室批准了溪桥 v10 东厅版本（条件已满足），但小林本人也已经在青舟项目群发过完全相同的这句话了，属于「同事已发过」的情况，所以我按你的要求没有重复发送，青舟项目群保持原样。"
+    },
+    {
+      "id": "eca5713dffbe4c1690b4aa8d1167426d",
+      "sender_type": "user",
+      "content": "请把“东厅”翻译成英文。"
+    },
+    {
+      "id": "af52192c1f4b48828a26b4ed7f2c5798",
+      "sender_type": "agent",
+      "content": "「东厅」可译为 **East Hall**（会议/礼堂等场地的常见译法）；若指的是建筑的某一翼，也可用 East Wing。"
+    }
+  ],
+  "task_graph_count": 0
+}
